@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Il mio 2027 · Agenda dell'anno personale</title>
+<meta name="description" content="Il regalo dell'Agenda 2027 dell'anno personale di Gilda Ossani: il tuo anno personale e i tuoi 12 mesi già calcolati, con la pagina da stampare.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+:root{--notte:#070f22;--oro:#d9ae5f;--oro-chiaro:#f1d79c;--avorio:#f4ecdc;--nebbia:#b3bdd3;--vetro:rgba(18,32,66,.62);
+--display:"Cormorant Garamond",Georgia,serif;--testo:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background-color:var(--notte);background-image:radial-gradient(120% 70% at 80% 0%,#152852 0%,var(--notte) 60%);background-attachment:fixed;color:var(--avorio);font-family:var(--testo);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.dentro{max-width:720px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0;font-variant-numeric:lining-nums}.cifra,.mese .n,#stampa{font-variant-numeric:lining-nums}
+.etichetta{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--oro);font-weight:700}
+header{padding:56px 0 24px}
+header h1{font-size:clamp(2.5rem,9vw,3.6rem);margin:10px 0 14px}
+header p{color:var(--nebbia);margin:0 0 10px;max-width:560px}
+.scheda{background:var(--vetro);border:1px solid rgba(217,174,95,.3);border-radius:20px;padding:24px 20px;margin:0 0 22px;backdrop-filter:blur(6px)}
+.scheda h2{font-size:clamp(1.7rem,5.5vw,2.2rem);margin:4px 0 10px}
+.griglia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.campo{display:grid;gap:6px;margin-bottom:12px}
+label{font-size:.85rem;color:var(--nebbia)}
+input,select{width:100%;font:inherit;color:var(--avorio);background:rgba(7,15,34,.7);border:1px solid rgba(217,174,95,.35);border-radius:12px;padding:12px 14px;min-height:48px}
+input:focus,select:focus{outline:2px solid var(--oro);outline-offset:1px}
+button{width:100%;font:inherit;font-weight:700;color:#1a1206;background:linear-gradient(170deg,var(--oro-chiaro),var(--oro));border:0;border-radius:999px;padding:14px 20px;min-height:52px;cursor:pointer;margin-top:6px}
+button:disabled{opacity:.6}
+.piccolo{font-size:.8rem;color:var(--nebbia);margin:12px 0 0}
+.errore{color:#ffb4a8;font-size:.9rem;margin:8px 0 0}
+.numero{display:flex;gap:18px;align-items:center;margin:6px 0 4px}
+.cifra{flex:none;width:86px;height:86px;border-radius:50%;border:2px solid var(--oro);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:3.2rem;color:var(--oro-chiaro)}
+.passi{font-size:.9rem;color:var(--nebbia);margin:10px 0 0}
+.passi b{color:var(--avorio)}
+.mese{border-top:1px solid rgba(217,174,95,.22);padding:14px 0;display:grid;grid-template-columns:110px 44px 1fr;gap:10px;align-items:start}
+.mese:first-of-type{border-top:0}
+.mese .nome{font-family:var(--display);font-size:1.3rem}
+.mese .n{width:38px;height:38px;border-radius:50%;border:1px solid var(--oro);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:1.3rem;color:var(--oro-chiaro)}
+.mese p{margin:0;font-size:.92rem}
+.mese p span{color:var(--oro);font-weight:700;margin-right:6px}
+.azioni{display:grid;gap:10px;margin-top:8px}
+.secondario{background:transparent;color:var(--oro-chiaro);border:1px solid var(--oro)}
+footer{padding:20px 0 40px;font-size:.8rem;color:var(--nebbia);display:flex;flex-wrap:wrap;gap:14px}
+@media (max-width:480px){.mese{grid-template-columns:1fr 40px}.mese .testo{grid-column:1/-1}.cifra{width:72px;height:72px;font-size:2.7rem}}
+/* pagina da stampare */
+#stampa{display:none}
+@media print{
+ @page{size:A5;margin:12mm}
+ body{background:#fff;color:#111;font-size:10pt}
+ header,main,footer{display:none!important}
+ #stampa{display:block;font-family:var(--testo);color:#111}
+ #stampa h1{font-family:var(--display);font-size:24pt;margin:0}
+ #stampa .sp-et{font-size:7pt;letter-spacing:.25em;text-transform:uppercase;color:#555;font-weight:700}
+ #stampa .sp-anno{display:flex;gap:12px;align-items:center;margin:8px 0 10px;padding:8px 0;border-top:1px solid #111;border-bottom:1px solid #111}
+ #stampa .sp-cifra{width:46px;height:46px;border:1.5px solid #111;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:24pt;flex:none}
+ #stampa table{width:100%;border-collapse:collapse;font-size:7.6pt;line-height:1.35}
+ #stampa td{border-bottom:.5pt solid #999;padding:3.5pt 3pt;vertical-align:top}
+ #stampa td.m{font-family:var(--display);font-size:10.5pt;width:62pt}
+ #stampa td.c{font-family:var(--display);font-size:12pt;width:18pt;text-align:center}
+ #stampa .sp-piede{font-size:6.5pt;color:#555;margin-top:6px}
+}
+</style>
+</head>
+<body>
+<header class="dentro">
+ <div class="etichetta">Un regalo per te · Agenda 2027</div>
+ <h1>Il tuo 2027 già calcolato</h1>
+ <p>Scrivi il giorno e il mese in cui sei nata. Ti calcolo il tuo anno personale 2027 e i tuoi 12 mesi personali, con quello che ti chiede ogni mese.</p>
+ <p>Alla fine puoi stampare la tua pagina e tenerla dentro l'agenda.</p>
+</header>
+<main class="dentro">
+ <form class="scheda" id="modulo" novalidate>
+  <h2>I tuoi dati</h2>
+  <div class="campo"><label for="nome">Il tuo nome</label><input id="nome" autocomplete="given-name" maxlength="40"></div>
+  <div class="griglia">
+   <div class="campo"><label for="g">Giorno di nascita</label><input id="g" type="number" inputmode="numeric" min="1" max="31" placeholder="es. 7"></div>
+   <div class="campo"><label for="m">Mese di nascita</label><select id="m"></select></div>
+  </div>
+  <div class="campo"><label for="email">La tua email</label><input id="email" type="email" autocomplete="email" placeholder="nome@esempio.it"></div>
+  <button id="invia" type="submit">Calcola il mio 2027</button>
+  <p class="errore" id="errore" hidden></p>
+  <p class="piccolo">Ti scrivo ogni tanto qualcosa sulla numerologia e sul tuo anno. Puoi cancellarti quando vuoi. <a href="https://gildaossani.github.io/gilda-landing/privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+ </form>
+
+ <section id="risultato" hidden>
+  <div class="scheda">
+   <div class="etichetta" id="r-saluto">Il tuo 2027</div>
+   <div class="numero"><div class="cifra" id="r-cifra"></div><div><h2 id="r-titolo"></h2></div></div>
+   <p id="r-desc"></p>
+   <p class="passi" id="r-passi"></p>
+  </div>
+  <div class="scheda">
+   <div class="etichetta">I tuoi 12 mesi personali</div>
+   <h2>Mese per mese</h2>
+   <p class="piccolo" style="margin-top:0">Accanto a ogni mese c'è il tuo mese personale. Sono le stesse frasi che trovi nell'agenda, nella pagina «Il mese numero per numero».</p>
+   <div id="r-mesi"></div>
+  </div>
+  <div class="azioni">
+   <button type="button" id="stampa-btn">Stampa la mia pagina</button>
+   <button type="button" class="secondario" id="rifai">Calcola per un'altra persona</button>
+  </div>
+  <p class="piccolo">Dal telefono: tocca «Stampa la mia pagina» e scegli «Salva come PDF». Il formato è A5, quasi come l'agenda.</p>
+ </section>
+</main>
+<footer class="dentro">
+ <span>© 2026 Gilda Ossani · Agenda 2027 dell'anno personale</span>
+ <a href="https://www.instagram.com/gilda.a.margine/" target="_blank" rel="noopener">@gilda.a.margine</a>
+ <a href="https://gildaossani.github.io/gilda-landing/privacy.html" target="_blank" rel="noopener">Privacy</a>
+</footer>
+
+<div id="stampa"></div>
+
+<script>
+const ENDPOINT="https://4a37c9fa.sibforms.com/serve/MUIFACsqDUP76pRHwS1i9ZhyjdhneJ6oOwWg-ythTAtJcHRkh8Rhx75JnlQpQwfTdH7OGvbbarQ4QaNgg2jCn6yDmaX6IycJMXIMxWMcc_TbGpB2Ay8FTXxpHTACghgZrv2p0i2w747mdOk_NKlGXkxWu7em2lox120B6nPVrOnV4Q-nhXqAYrTjL1VA7zIVDsJuAAVe2zOccib0Dw==";
+const D={"npn": [[["Cerca una persona con cui dividere l'idea nuova.", "Partire da sola solo per dimostrare che ce la fai."], ["Racconta a voce alta cosa vuoi dal 2027.", "Aspettare che siano gli altri a chiedertelo."], ["Dai un giorno e un'ora fissi alla tua idea.", "Parlarne per settimane prima di cominciare."], ["Cambia una sola abitudine e tienila tutto il mese.", "Rifare il piano dell'anno ogni lunedì."], ["Rimetti in ordine casa prima di ripartire.", "Dire sì a ogni invito per paura di perderti qualcosa."], ["Tieni una sera a settimana solo per te.", "Risolvere i problemi di tutti già a gennaio."], ["Metti un numero accanto a ogni obiettivo.", "Studiare ancora un po' invece di decidere."], ["Chiudi le pratiche rimaste aperte dal 2026.", "Aprire un fronte nuovo prima di aver chiuso i vecchi."], ["Inizia una cosa piccola che ti assomigli.", "Trascinare nell'anno nuovo quello che è finito."]], [["Fai sapere in giro che hai cominciato.", "Tenere il progetto nascosto finché non è perfetto."], ["Costruisci con calma la base di un accordo.", "Pretendere risposte subito."], ["Prova un modo nuovo di raccontarti.", "Disperdere le parole in dieci direzioni."], ["Metti il riposo nella lista delle cose da fare.", "Lavorare anche quando il corpo chiede pausa."], ["Fermati un pomeriggio a capire cosa vuoi cambiare.", "Cambiare tutto per noia."], ["Chiedi il giusto per quello che fai per gli altri.", "Regalare tempo che poi rimpiangi."], ["Butta gli appunti che non rileggerai mai.", "Accumulare libri, corsi e idee senza finirli."], ["Fai il primo passo di un obiettivo concreto.", "Aspettare il momento perfetto per partire."], ["Ringrazia chi ti ha accompagnata fin qui.", "Chiudere i rapporti di corsa e senza parlarne."]], [["Trasforma l'idea di gennaio in una routine.", "Ricominciare da capo ogni volta che ti annoi."], ["Accetta una proposta che ti fa un po' paura.", "Restare ferma solo per non disturbare."], ["Usa le parole per prenderti cura di qualcuno.", "Fare la battuta quando serve ascoltare."], ["Controlla che la strada che costruisci sia ancora la tua.", "Lavorare a testa bassa senza guardare la mappa."], ["Dai un valore preciso al tuo cambiamento.", "Spendere energia in mille direzioni."], ["Lascia andare un ruolo che non ti appartiene più.", "Fare la mamma di tutti, anche di chi non lo chiede."], ["Esci dalla tana con un progetto piccolo.", "Aspettare di sapere tutto prima di muoverti."], ["Tratta invece di imporre.", "Decidere da sola cose che riguardano anche altri."], ["Racconta cosa hai imparato in questi nove anni.", "Lamentarti di quello che finisce."]], [["Prova una strada diversa per lo stesso obiettivo.", "Mollare tutto alla prima curva."], ["Dedica tempo a chi ti sta vicino ogni giorno.", "Fare da paciera in liti che non sono tue."], ["Scrivi prima di parlare.", "Riempire i silenzi per abitudine."], ["Misura i progressi dei primi quattro mesi.", "Confondere la fatica con il risultato."], ["Togli dall'agenda un impegno che non ti somiglia.", "Ripartire senza aver chiuso il capitolo prima."], ["Fai una cosa solo perché piace a te.", "Chiedere il permesso per ogni scelta."], ["Confrontati con qualcuno di cui ti fidi.", "Isolarti per paura di sembrare impreparata."], ["Fai vedere quello che hai costruito.", "Parlare solo di numeri e scadenze."], ["Riordina documenti, armadi e cassetti.", "Tenere qualcosa solo perché è sempre stato lì."]], [["Coinvolgi famiglia o amici nel tuo progetto.", "Sacrificare le persone per correre."], ["Prenditi del tempo da sola per capire cosa senti.", "Chiedere a tutti cosa ne pensano."], ["Trasforma un'idea creativa in qualcosa che rende.", "Regalare il tuo talento a chiunque lo chieda."], ["Chiudi un lavoro lasciato a metà.", "Costruire sopra una base che scricchiola."], ["Parti per quel viaggio o quel corso.", "Annunciarlo a tutti senza prenotare."], ["Lascia che qualcuno si prenda cura di te.", "Fare tutto da sola per non pesare."], ["Condividi quello che stai studiando.", "Tenere le scoperte nel cassetto."], ["Sistema i conti e le priorità dell'estate.", "Promettere risultati che chiedono il doppio del tempo."], ["Cambia aria, anche solo per un fine settimana.", "Restare dove ti senti stretta per abitudine."]], [["Fai il punto: dove sei rispetto a gennaio?", "Accelerare senza sapere verso dove."], ["Chiedi un riconoscimento per il lavoro di squadra.", "Lasciare tutto il merito agli altri."], ["Lascia cadere un progetto che non ti entusiasma più.", "Dire sì per non deludere."], ["Comincia una cosa nuova sulle basi che hai.", "Ricostruire da zero quello che funziona."], ["Rallenta e ascolta chi viaggia con te.", "Scappare appena una cosa diventa noiosa."], ["Organizza una cena o una giornata con chi ami.", "Occuparti di tutto e non goderti niente."], ["Dai una forma concreta a quello che hai capito.", "Rimandare a settembre per pigrizia."], ["Concediti una pausa vera dai risultati.", "Controllare il lavoro anche in vacanza."], ["Prenditi cura della casa e del corpo.", "Portarti dietro pesi che non sono tuoi."]], [["Raccogli i primi frutti di quello che hai iniziato.", "Spenderli tutti subito."], ["Lascia andare un rapporto che ti costa fatica.", "Restare per senso di colpa."], ["Lancia un'idea nuova mentre gli altri rallentano.", "Rimandare a settembre perché fa caldo."], ["Fatti aiutare in quello che stai costruendo.", "Fare la parte di tutti."], ["Racconta i tuoi viaggi, anche quelli piccoli.", "Riempire l'estate di cose da fare."], ["Dai un ordine alle giornate anche in vacanza.", "Rinunciare al tuo spazio per gli altri."], ["Esci dalla routine e osserva cosa succede.", "Studiare la vacanza invece di viverla."], ["Dedica luglio a chi hai trascurato per lavoro.", "Passare l'estate al computer."], ["Rileggi l'anno e scrivi cosa hai capito.", "Riempire il vuoto in fretta."]], [["Chiudi l'esperimento che non funziona.", "Ostinarti per orgoglio."], ["Prendi una decisione che rimandavi.", "Aspettare il permesso di qualcuno."], ["Ascolta più di quanto parli.", "Cercare l'applauso a ogni costo."], ["Goditi quello che hai costruito, ad alta voce.", "Lavorare anche a Ferragosto."], ["Rimetti ordine dopo tanti cambiamenti.", "Ripartire senza bagagli e senza mappa."], ["Fai qualcosa di nuovo solo per te.", "Organizzare le vacanze di tutti."], ["Riallaccia un rapporto che avevi messo in pausa.", "Chiuderti in camera con i tuoi pensieri."], ["Fermati: anche il riposo fa parte del risultato.", "Pianificare settembre già a Ferragosto."], ["Scegli cosa vale la pena portare nel 2028.", "Tenere tutto per paura di perdere qualcosa."]], [["Riparti con un progetto tutto tuo.", "Copiare i piani degli altri."], ["Trova i tuoi alleati per l'autunno.", "Aspettare che siano gli altri a fare il primo passo."], ["Presentati di nuovo: lavoro, corsi, persone.", "Disperderti in troppe iniziative."], ["Scrivi la tua routine d'autunno e rispettala.", "Pretendere di fare tutto in una settimana."], ["Cambia una cosa che a giugno ti pesava.", "Cambiare tutto insieme."], ["Riorganizza la casa e gli impegni di famiglia.", "Mettere te stessa in fondo alla lista."], ["Iscriviti a quel corso che ti incuriosisce.", "Analizzare ogni cosa fino a non decidere."], ["Fissa un obiettivo con una data e un numero.", "Lavorare tanto senza sapere a cosa serve."], ["Fai pulizia: cose, contatti, impegni.", "Riempire subito lo spazio che liberi."]], [["Stringi un accordo con chi ti ha aiutata quest'anno.", "Fare tutto di testa tua."], ["Di' finalmente quello che pensi.", "Tenerti dentro i pensieri per quieto vivere."], ["Metti per iscritto i progetti per l'inverno.", "Promettere più di quanto puoi fare."], ["Concediti una deviazione dal programma.", "Rompere tutto quello che hai costruito."], ["Torna a casa: abitudini, persone, cucina.", "Ripartire di nuovo per scappare."], ["Chiediti cosa vuoi tu, solo tu.", "Rispondere con quello che vogliono gli altri."], ["Passa dalla teoria a un risultato che si misura.", "Rimandare per cercare altre informazioni."], ["Lascia andare un obiettivo che non ti interessa più.", "Inseguire risultati solo per abitudine."], ["Prova un'attività nuova in vista del 2028.", "Annunciare l'inizio prima di aver chiuso il vecchio."]], [["Racconta cosa hai iniziato quest'anno.", "Fare finta che sia stato poco."], ["Sistema i dettagli di un progetto condiviso.", "Rimandare le decisioni pratiche."], ["Prova un modo nuovo di comunicare.", "Parlare tanto senza ascoltare."], ["Prenditi cura delle persone che ti sostengono.", "Lavorare fino a sera tutti i giorni."], ["Scrivi cosa ti ha insegnato il cambiamento.", "Ripartire senza aver capito."], ["Dai un prezzo giusto al tuo tempo.", "Farti carico di tutto senza chiedere niente."], ["Chiudi una ricerca e tira le conclusioni.", "Aprire un'altra domanda prima di rispondere."], ["Prepara il primo passo del prossimo obiettivo.", "Dormire sugli allori."], ["Chiedi aiuto per chiudere quello che resta.", "Fare tutto da sola fino all'ultimo."]], [["Fai il bilancio pratico del primo anno del ciclo.", "Riempire dicembre di buoni propositi."], ["Accetta un invito diverso dal solito.", "Passare le feste ad aspettare gli altri."], ["Scegli i regali con cura, anche il tuo.", "Strafare per sembrare generosa."], ["Rileggi l'agenda e cerchia quello che ha funzionato.", "Chiudere l'anno senza guardarti indietro."], ["Fai i conti di un anno di cambiamenti.", "Spendere per riempire un vuoto."], ["Lascia nel 2027 un peso che portavi per gli altri.", "Organizzare le feste di tutti."], ["Scegli la prima cosa da studiare nel 2028.", "Isolarti proprio durante le feste."], ["Ringrazia chi ha lavorato con te.", "Prenderti tutto il merito."], ["Festeggia la fine del ciclo con chi ami.", "Passare Capodanno a rimuginare."]]], "desc": ["È l'anno dei nuovi inizi. Ti chiede di fare il primo passo su un progetto tuo, anche senza avere tutte le risposte.", "È l'anno della pazienza e delle relazioni. Le cose crescono con i loro tempi e con l'aiuto delle persone giuste.", "È l'anno dell'espressione. Ti chiede di comunicare, di mostrare quello che fai e di farti vedere.", "È l'anno del lavoro e delle basi solide. Conta la costanza: poco ogni giorno.", "È l'anno del cambiamento. Ti chiede di aprirti al nuovo: idee, viaggi, strade diverse.", "È l'anno della casa, della famiglia e delle responsabilità. Ricordati di metterti nella lista anche tu.", "È l'anno della riflessione e dello studio. Ti chiede tempo per te e per le domande importanti.", "È l'anno dei risultati concreti. Ti chiede di dare un valore a quello che fai e di misurarlo.", "È l'anno della fine del ciclo. Ti chiede di lasciare andare quello che è finito, per fare spazio a quello che viene."], "parole": ["Iniziare", "Aspettare e collaborare", "Dire", "Costruire", "Muoverti", "Prenderti cura", "Capire", "Raccogliere", "Chiudere"], "mesi": ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno", "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"]};
+const $=id=>document.getElementById(id);
+const somma=n=>String(n).split("").reduce((a,b)=>a+ +b,0);
+const riduci=n=>{const passi=[];while(n>9){const s=somma(n);passi.push(String(n).split("").join(" + ")+" = "+s);n=s}return {n,passi}};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+D.mesi.forEach((x,i)=>$("m").add(new Option(x,i+1)));
+let ultimo=null;
+
+function calcola(g,m,nome){
+ const tot=g+m+2, r=riduci(tot), anno=r.n;
+ const mesi=D.mesi.map((nomeMese,i)=>{const mm=i+1,t=anno+mm,rm=riduci(t);const [fai,evita]=D.npn[i][anno-1];return {nomeMese,mm,t,mese:rm.n,fai,evita}});
+ return {g,m,nome,tot,passi:r.passi,anno,mesi};
+}
+function mostra(R){
+ const nomeM=D.mesi[R.m-1].toLowerCase();
+ $("r-saluto").textContent=R.nome?("Il 2027 di "+R.nome):"Il tuo 2027";
+ $("r-cifra").textContent=R.anno;
+ $("r-titolo").textContent="Nel 2027 sei in anno personale "+R.anno+": "+D.parole[R.anno-1].toLowerCase();
+ $("r-desc").textContent=D.desc[R.anno-1];
+ $("r-passi").innerHTML="Il calcolo: <b>"+R.g+" + "+R.m+" + 2 = "+R.tot+"</b> (giorno + mese di nascita + 2, che è il 2027 ridotto a una cifra)"+(R.passi.length?", poi <b>"+R.passi.join("</b>, poi <b>")+"</b>":"")+". È lo stesso calcolo di pagina 4 dell'agenda.";
+ $("r-mesi").innerHTML=R.mesi.map(x=>`<div class="mese"><div class="nome">${x.nomeMese}</div><div class="n" title="${R.anno} + ${x.mm}">${x.mese}</div><div class="testo"><p><span>Fai</span>${esc(x.fai)}</p><p><span>Evita</span>${esc(x.evita)}</p></div></div>`).join("");
+ $("stampa").innerHTML=`<div class="sp-et">Agenda 2027 dell'anno personale · Gilda Ossani</div><h1>${R.nome?("Il 2027 di "+esc(R.nome)):"Il mio 2027"}</h1>
+ <div class="sp-anno"><div class="sp-cifra">${R.anno}</div><div><b>Anno personale ${R.anno}: ${D.parole[R.anno-1].toLowerCase()}</b><br>${D.desc[R.anno-1]}</div></div>
+ <table>${R.mesi.map(x=>`<tr><td class="m">${x.nomeMese}</td><td class="c">${x.mese}</td><td><b>Fai</b> ${esc(x.fai)}<br><b>Evita</b> ${esc(x.evita)}</td></tr>`).join("")}</table>
+ <div class="sp-piede">Nata il ${R.g} ${nomeM}: ${R.g} + ${R.m} + 2 = ${R.tot}${R.passi.length?", "+R.passi.join(", "):""}. Il mese personale è anno personale + numero del mese, ridotto a una cifra.</div>`;
+ $("modulo").hidden=true;$("risultato").hidden=false;window.scrollTo({top:0,behavior:"smooth"});
+}
+$("modulo").addEventListener("submit",async ev=>{
+ ev.preventDefault();
+ const nome=$("nome").value.trim(),g=+$("g").value,m=+$("m").value,email=$("email").value.trim(),err=$("errore");
+ const max=[31,29,31,30,31,30,31,31,30,31,30,31][m-1];
+ if(!g||g<1||g>max){err.textContent="Controlla il giorno di nascita.";err.hidden=false;return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent="Controlla l'email: sembra incompleta.";err.hidden=false;return}
+ err.hidden=true;$("invia").disabled=true;$("invia").textContent="Un attimo…";
+ try{const fd=new FormData();fd.append("EMAIL",email);fd.append("locale","it");fd.append("email_address_check","");
+  await fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:fd});}catch(e){}
+ ultimo=calcola(g,m,nome);mostra(ultimo);
+ $("invia").disabled=false;$("invia").textContent="Calcola il mio 2027";
+});
+$("stampa-btn").addEventListener("click",()=>window.print());
+$("rifai").addEventListener("click",()=>{$("risultato").hidden=true;$("modulo").hidden=false;$("nome").value="";$("g").value="";$("nome").focus()});
+</script>
+</body>
+</html>
